@@ -8,6 +8,7 @@ import { Suspense } from "react";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://homecrew-india.vercel.app"),
   title: "HomeCrew — Trusted Local Home Services & Professionals",
   description:
     "Book verified electricians, plumbers, AC technicians, carpenters, and painters near you on HomeCrew.",
@@ -19,6 +20,9 @@ export const metadata: Metadata = {
     "AC repair",
     "home maintenance",
   ],
+  verification: {
+    google: "ZXb5Ar15sIW4DBev7J8WFzSiGXD6t-Gr-i8Zb9H_bCo",
+  },
 };
 
 export default function RootLayout({
