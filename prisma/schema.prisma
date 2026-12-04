@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  WORKER
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  ACCEPTED
+  IN_PROGRESS
+  WORK_DONE
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentMode {
+  CASH
+  ONLINE
+}
+
+model User {
+  id           String         @id @default(uuid())
+  name         String
+  email        String         @unique
+  passwordHash String
+  phone        String?
+  role         Role           @default(CUSTOMER)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  workerProfile WorkerProfile?
+  bookings      Booking[]      @relation("CustomerBookings")
+  reviews       Review[]       @relation("CustomerReviews")
+}
+
+model WorkerProfile {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category    String   // e.g. "Electrician", "Plumber", "Carpenter"
+  bio         String?
+  hourlyRate  Float
+  city        String
+  isAvailable Boolean  @default(true)
+  rating      Float    @default(0.0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  bookings    Booking[]
+  reviews     Review[]
+}
+
+model Booking {
+  id              String        @id @default(uuid())
+  customerId      String
+  customer        User          @relation("CustomerBookings", fields: [customerId], references: [id])
+  workerProfileId String
+  worker          WorkerProfile @relation(fields: [workerProfileId], references: [id])
+  serviceTitle    String
+  description     String
+  customerPhone   String?
+  customerAddress String?
+  status          BookingStatus @default(PENDING)
+  scheduledDate   DateTime
+  totalAmount     Float?
+  paymentMode     PaymentMode   @default(CASH)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  review          Review?
+}
+
+model Review {
+  id              String        @id @default(uuid())
+  customerId      String
+  customer        User          @relation("CustomerReviews", fields: [customerId], references: [id])
+  workerProfileId String
+  worker          WorkerProfile @relation(fields: [workerProfileId], references: [id])
+  bookingId       String        @unique
+  booking         Booking       @relation(fields: [bookingId], references: [id])
+  rating          Int           // 1 to 5
+  comment         String?
+  createdAt       DateTime      @default(now())
+}
