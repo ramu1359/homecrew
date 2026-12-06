@@ -63,10 +63,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         {/* Banner */}
         <div className="text-center space-y-2">
           <h1 className="text-4xl font-extrabold tracking-tight text-gray-900">
-            Home<span className="text-blue-600">Crew</span>
+            Vijayawada <span className="text-blue-600">Crew</span>
           </h1>
           <p className="text-sm text-gray-600">
-            Find and book trusted local professionals near your location.
+            Find and book trusted local home service professionals in Vijayawada and nearby cities.
           </p>
         </div>
 

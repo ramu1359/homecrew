@@ -14,7 +14,7 @@ export default async function Navbar() {
           href={isWorker ? "/dashboard" : "/"}
           className="font-extrabold text-xl tracking-tight text-gray-900"
         >
-          Home<span className="text-blue-600">Crew</span>
+          Vijayawada<span className="text-blue-600">Crew</span>
         </Link>
 
         <nav className="flex items-center gap-4 sm:gap-6 text-sm font-medium">

@@ -8,18 +8,32 @@ import { Suspense } from "react";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://homecrew-india.vercel.app"),
-  title: "HomeCrew — Trusted Local Home Services & Professionals",
+  metadataBase: new URL("https://vijayawadacrew.vercel.app"),
+  title: {
+    default: "Vijayawada Crew — Trusted Local Home Services in Vijayawada",
+    template: "%s | Vijayawada Crew",
+  },
   description:
-    "Book verified electricians, plumbers, AC technicians, carpenters, and painters near you on HomeCrew.",
+    "Book verified electricians, plumbers, AC repair technicians, carpenters, and painters in Vijayawada on Vijayawada Crew.",
   keywords: [
-    "HomeCrew",
-    "local services",
-    "electrician near me",
-    "plumber near me",
-    "AC repair",
-    "home maintenance",
+    "Vijayawada Crew",
+    "VijayawadaCrew",
+    "home services in Vijayawada",
+    "electrician in Vijayawada",
+    "plumber in Vijayawada",
+    "AC repair in Vijayawada",
+    "carpenter in Vijayawada",
+    "painter in Vijayawada",
   ],
+  openGraph: {
+    title: "Vijayawada Crew — Trusted Local Home Services in Vijayawada",
+    description:
+      "Find and book verified electricians, plumbers, AC technicians, carpenters, and painters in Vijayawada.",
+    url: "https://vijayawadacrew.vercel.app",
+    siteName: "Vijayawada Crew",
+    locale: "en_IN",
+    type: "website",
+  },
   verification: {
     google: "ZXb5Ar15sIW4DBev7J8WFzSiGXD6t-Gr-i8Zb9H_bCo",
   },

@@ -26,23 +26,23 @@ export async function generateMetadata({
 
   if (!worker) {
     return {
-      title: "Professional Not Found | HomeCrew",
+      title: "Professional Not Found",
     };
   }
 
-  const title = `${worker.user.name} — ${worker.category} in ${worker.city} | HomeCrew`;
+  const title = `${worker.user.name} — ${worker.category} in ${worker.city}`;
   const description =
     worker.bio ||
-    `Book ${worker.user.name}, a verified ${worker.category.toLowerCase()} in ${worker.city} starting at ₹${worker.hourlyRate}/hr on HomeCrew.`;
+    `Book ${worker.user.name}, a verified ${worker.category.toLowerCase()} in ${worker.city} starting at ₹${worker.hourlyRate}/hr on Vijayawada Crew.`;
 
   return {
     title,
     description,
     openGraph: {
-      title,
+      title: `${title} | Vijayawada Crew`,
       description,
-      url: `https://homecrew-india.vercel.app/workers/${id}`,
-      siteName: "HomeCrew",
+      url: `https://vijayawadacrew.vercel.app/workers/${id}`,
+      siteName: "Vijayawada Crew",
       type: "profile",
     },
   };
