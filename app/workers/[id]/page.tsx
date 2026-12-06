@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -5,6 +6,46 @@ import { createBooking } from "@/app/actions/booking";
 
 interface WorkerDetailPageProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: WorkerDetailPageProps): Promise<Metadata> {
+  const { id } = await params;
+
+  const worker = await prisma.workerProfile.findUnique({
+    where: { id },
+    select: {
+      category: true,
+      city: true,
+      hourlyRate: true,
+      bio: true,
+      user: { select: { name: true } },
+    },
+  });
+
+  if (!worker) {
+    return {
+      title: "Professional Not Found | HomeCrew",
+    };
+  }
+
+  const title = `${worker.user.name} — ${worker.category} in ${worker.city} | HomeCrew`;
+  const description =
+    worker.bio ||
+    `Book ${worker.user.name}, a verified ${worker.category.toLowerCase()} in ${worker.city} starting at ₹${worker.hourlyRate}/hr on HomeCrew.`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url: `https://homecrew-india.vercel.app/workers/${id}`,
+      siteName: "HomeCrew",
+      type: "profile",
+    },
+  };
 }
 
 export default async function WorkerDetailPage({ params }: WorkerDetailPageProps) {
